@@ -1,74 +1,546 @@
 
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142d4e">
 <title>Bible Prophecy Explorer</title>
 <style>
-body {
-background: #101b35;
-color: white;
-font-family: Arial;
-margin: 0;
-padding: 20px;
-}
-header {
-background: #203858;
-padding: 20px;
-text-align: center;
-}
-h1,h2 {color: gold;}
-button {
-background: #24558a;
-color: white;
-padding: 12px;
-margin: 5px;
-border: none;
-border-radius: 8px;
-}
-section {
-background: #203858;
-padding: 15px;
-margin-top: 15px;
-border-radius: 10px;
-}
+:root{--navy:#142d4e;--blue:#245b89;--gold:#d7ad55;--paper:#f3f5f8;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--paper);color:#253044;line-height:1.65}
+header{background:linear-gradient(130deg,#10243d,#285b86);color:white;padding:27px 17px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#0e2037;position:sticky;top:0;z-index:5}
+nav button{border:0;background:transparent;color:white;padding:13px 12px;font-size:14px}
+nav button:hover{background:#315a7d}
+main{max-width:950px;margin:auto;padding:16px}
+section{display:none}
+section.active{display:block}
+.card{background:white;padding:19px;margin:13px 0;border-radius:11px;box-shadow:0 2px 8px #00000012}
+h2,h3{color:var(--navy)}
+h2{border-bottom:2px solid var(--gold);padding-bottom:8px}
+h3{margin-bottom:5px}
+.lesson{display:block;width:100%;text-align:left;padding:14px;margin:9px 0;background:white;border:1px solid #ccd5df;border-radius:8px;color:#173b62;font-size:16px}
+.lesson:active,.lesson:hover{background:#e9f1f8}
+.small{font-size:13px;color:#657386}
+.back,.action{background:var(--navy);color:white;border:0;border-radius:6px;padding:11px 17px;margin:5px 3px}
+input{width:100%;padding:13px;border:1px solid #aebdca;border-radius:7px;font-size:16px}
+.tag{display:inline-block;background:#e6edf5;padding:4px 9px;border-radius:15px;font-size:12px;margin:3px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border:1px solid #d5dce4;padding:9px;text-align:left}
+th{background:#e8eef5}
+footer{text-align:center;padding:25px;color:#697386}
+a{color:#245b89}
 </style>
 </head>
 <body>
-
 <header>
 <h1>BIBLE PROPHECY EXPLORER</h1>
-<p>Explore Daniel and Revelation</p>
+<p>Daniel • Revelation • Adventist Scholarship • Biblical History</p>
+<p class="small">A Scripture-centred prophetic study library</p>
 </header>
 
-<button onclick="daniel()">DANIEL</button>
-<button onclick="revelation()">REVELATION</button>
-<button onclick="scholars()">ADVENTIST SCHOLARS</button>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('daniel')">Daniel</button>
+<button onclick="show('revelation')">Revelation</button>
+<button onclick="show('scholars')">Scholars</button>
+<button onclick="show('comparison')">Comparisons</button>
+<button onclick="show('library')">Study Library</button>
+</nav>
 
-<div id="content">
-<section>
-<h2>Welcome</h2>
-<p>Study Bible prophecy through Scripture and history.</p>
-</section>
+<main>
+
+<section id="home" class="active">
+<div class="card">
+<h2>Welcome to Bible Prophecy Explorer</h2>
+<p>This study project examines the prophecies of Daniel and Revelation through the Bible, historical evidence and Seventh-day Adventist scholarship.</p>
+<p>Our guiding principle is Isaiah 8:20: "To the law and to the testimony."</p>
+<button class="action" onclick="show('daniel')">Explore Daniel</button>
+<button class="action" onclick="show('revelation')">Explore Revelation</button>
 </div>
+<div class="card">
+<h2>Our study method</h2>
+<ol>
+<li>Read the complete biblical passage.</li>
+<li>Identify symbols and their biblical meanings.</li>
+<li>Examine the historical setting.</li>
+<li>Compare Adventist scholarly interpretations.</li>
+<li>Identify agreements, disagreements and unanswered questions.</li>
+<li>Reach conclusions from Scripture and evidence.</li>
+</ol>
+</div>
+<div class="card">
+<h2>Important Bible passages</h2>
+<p>Daniel 2; Daniel 7; Daniel 8–9; Daniel 11–12; Revelation 12–14; Revelation 17–18.</p>
+</div>
+</section>
+
+<section id="daniel">
+<div class="card">
+<h2>The Book of Daniel</h2>
+<p>Daniel presents the rise and fall of kingdoms, divine judgement, the Messiah and God's everlasting kingdom.</p>
+<button class="lesson" onclick="openStudy('d2')">Daniel 2 – The Great Image</button>
+<button class="lesson" onclick="openStudy('d7')">Daniel 7 – The Four Beasts</button>
+<button class="lesson" onclick="openStudy('d8')">Daniel 8 – The Ram and the Goat</button>
+<button class="lesson" onclick="openStudy('d9')">Daniel 9 – The Seventy Weeks</button>
+<button class="lesson" onclick="openStudy('d11')">Daniel 11 – The Kings of North and South</button>
+<button class="lesson" onclick="openStudy('d12')">Daniel 12 – The Time of the End</button>
+</div>
+</section>
+
+<section id="revelation">
+<div class="card">
+<h2>The Book of Revelation</h2>
+<p>Revelation reveals Jesus Christ, the great controversy, judgement, the gospel and the final victory of God.</p>
+<button class="lesson" onclick="openStudy('r1')">Revelation 1 – The Revelation of Jesus Christ</button>
+<button class="lesson" onclick="openStudy('r12')">Revelation 12 – The Great Controversy</button>
+<button class="lesson" onclick="openStudy('r13')">Revelation 13 – The Two Beasts</button>
+<button class="lesson" onclick="openStudy('r14')">Revelation 14 – The Three Angels</button>
+<button class="lesson" onclick="openStudy('r17')">Revelation 17 – The Seven Kings</button>
+<button class="lesson" onclick="openStudy('r18')">Revelation 18 – The Fall of Babylon</button>
+<button class="lesson" onclick="openStudy('r20')">Revelation 20 – The Millennium</button>
+<button class="lesson" onclick="openStudy('r21')">Revelation 21–22 – The New Earth</button>
+</div>
+</section>
+
+<section id="scholars">
+<div class="card">
+<h2>Adventist Scholars and Writers</h2>
+<p>Examine each author's actual published arguments. Do not assume that their interpretations are identical.</p>
+<button class="lesson" onclick="openStudy('ranko')">Ranko Stefanovic – Revelation</button>
+<button class="lesson" onclick="openStudy('wieland')">Robert Wieland – The 1888 Message</button>
+<button class="lesson" onclick="openStudy('james')">James White – Early Adventist Prophecy</button>
+<button class="lesson" onclick="openStudy('maxwell')">C. Mervyn Maxwell – God Cares</button>
+<button class="lesson" onclick="openStudy('uriah')">Uriah Smith – Historical Adventist Interpretation</button>
+<button class="lesson" onclick="openStudy('finley')">Mark Finley – Daniel and Revelation</button>
+</div>
+</section>
+
+<section id="comparison">
+<div class="card">
+<h2>Interpretation Comparison Centre</h2>
+<p>Compare different approaches to the same prophetic passage.</p>
+<button class="lesson" onclick="openStudy('seven')">Revelation 17 – The Seven Kings</button>
+<button class="lesson" onclick="openStudy('egypt')">Egypt and Assyria in Prophetic Interpretation</button>
+<button class="lesson" onclick="openStudy('north')">The King of the North and South</button>
+<button class="lesson" onclick="openStudy('usa')">America, the Earth Beast and Revelation 13</button>
+<button class="lesson" onclick="openStudy('horns')">The Ten Horns and the Divided Kingdoms</button>
+</div>
+</section>
+
+<section id="library">
+<div class="card">
+<h2>Search the Study Library</h2>
+<input id="search" placeholder="Search Daniel, Revelation, kingdoms, scholars..." oninput="searchStudies()">
+<div id="results"></div>
+</div>
+<div class="card">
+<h2>Study and Discussion Questions</h2>
+<p>1. How does Daniel 2 explain the succession of kingdoms?</p>
+<p>2. What is the relationship between Daniel 7 and Revelation 13?</p>
+<p>3. How does Revelation use Old Testament imagery?</p>
+<p>4. What historical evidence supports the traditional Adventist interpretation?</p>
+<p>5. Where do Adventist scholars disagree, and why?</p>
+</div>
+</section>
+
+<section id="reader">
+<button class="back" onclick="goBack()">← Back to studies</button>
+<div class="card">
+<h2 id="title"></h2>
+<div id="content"></div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>Bible Prophecy Explorer</p>
+<p>Study Scripture carefully. Examine history honestly. Test every interpretation.</p>
+</footer>
 
 <script>
-function daniel() {
-document.getElementById("content").innerHTML =
-"<section><h2>THE BOOK OF DANIEL</h2><p>Daniel 2: The Great Image</p><p>Daniel 7: The Four Beasts</p><p>Daniel 11: The Kings of the North and South</p></section>";
+const studies={
+d2:{
+title:"Daniel 2 – The Great Image",
+content:`
+<h3>Biblical passage: Daniel 2:31–45</h3>
+<p><b>Historical setting:</b> Nebuchadnezzar, king of Babylon, receives a dream interpreted by Daniel.</p>
+<h3>The image and its kingdoms</h3>
+<ul>
+<li><b>Gold:</b> Babylon. Daniel 2:38.</li>
+<li><b>Silver:</b> Medo-Persia.</li>
+<li><b>Bronze:</b> Greece.</li>
+<li><b>Iron:</b> Rome.</li>
+<li><b>Iron mixed with clay:</b> Divided kingdoms following the western Roman Empire.</li>
+<li><b>Stone:</b> God's everlasting kingdom.</li>
+</ul>
+<h3>Major lesson</h3>
+<p>Human kingdoms rise and fall, but God's kingdom will never be destroyed.</p>
+<h3>Related passages</h3>
+<p>Daniel 7:17; Daniel 2:44; Matthew 24:30; Revelation 11:15.</p>
+<h3>Questions</h3>
+<p>Why does the stone strike the image? What does the everlasting kingdom mean?</p>`
+},
+d7:{
+title:"Daniel 7 – The Four Beasts",
+content:`
+<h3>Read Daniel 7:1–28</h3>
+<p>Four beasts arise from the sea. Daniel 7:17 identifies them as four kings or kingdoms.</p>
+<ul>
+<li>Lion with eagle wings: Babylon.</li>
+<li>Bear: Medo-Persia.</li>
+<li>Leopard with four heads: Greece.</li>
+<li>Terrible fourth beast: Rome.</li>
+</ul>
+<h3>The little horn</h3>
+<p>Daniel 7:8 describes a little horn arising among the ten horns, with eyes and a speaking mouth.</p>
+<p>Daniel 7:25 describes its activities against the Most High, the saints and God's law.</p>
+<p>The traditional historicist Adventist interpretation identifies this power with the medieval papal system. This identification must be tested against every biblical characteristic and historical evidence.</p>
+<h3>The judgement</h3>
+<p>Daniel 7:9–14 presents the Ancient of Days, the heavenly court and the Son of Man receiving dominion.</p>
+<h3>Conclusion</h3>
+<p>Daniel 7 ends with God's people receiving the kingdom (Daniel 7:27).</p>
+<h3>Related passage</h3><p>Revelation 13; Revelation 14:6–12.</p>`
+},
+d8:{
+title:"Daniel 8 – The Ram and the Goat",
+content:`
+<h3>Read Daniel 8:1–27</h3>
+<ul>
+<li>Ram with two horns: Media and Persia (Daniel 8:20).</li>
+<li>Male goat: Greece (Daniel 8:21).</li>
+<li>Great horn: The first king, historically associated with Alexander the Great.</li>
+<li>Four horns: The division of the Greek empire.</li>
+</ul>
+<h3>The little horn</h3>
+<p>Daniel 8:9–12 describes a power that attacks the sanctuary and the host.</p>
+<p>Historicist Adventist interpretation understands the vision as involving pagan and papal Rome. The identification and the relationship between the two phases require detailed examination.</p>
+<h3>The 2300 evenings and mornings</h3>
+<p>Daniel 8:14 says the sanctuary will be restored or vindicated. Daniel 9 is important for understanding the seventy weeks and the Adventist interpretation of the starting point.</p>
+<h3>Questions</h3>
+<p>What sanctuary is in view? How do Daniel 8 and Daniel 9 relate?</p>`
+},
+d9:{
+title:"Daniel 9 – The Seventy Weeks",
+content:`
+<h3>Read Daniel 9:20–27</h3>
+<p>Daniel prays for Jerusalem and receives a prophecy concerning seventy weeks.</p>
+<h3>The historicist Adventist understanding</h3>
+<p>The seventy weeks are interpreted as 490 prophetic years using the day-year principle. Daniel 9:25 begins the period with the command to restore and rebuild Jerusalem.</p>
+<p>The Adventist interpretation uses the decree of Artaxerxes in 457 BC (Ezra 7) as the starting point.</p>
+<h3>Messianic significance</h3>
+<p>The prophecy points to the coming of the Messiah, His ministry and His death. Compare Luke 3:1; Luke 4:16–21 and Mark 15.</p>
+<h3>Connection with Daniel 8</h3>
+<p>Adventist historicist interpretation understands the seventy weeks as the first portion of the 2300-year prophecy.</p>
+<h3>Questions</h3>
+<p>What is the starting date? How is the Messiah connected with the prophecy?</p>`
+},
+d11:{
+title:"Daniel 11 – Kings of North and South",
+content:`
+<h3>Read Daniel 11:1–45</h3>
+<p>Daniel 11 contains a detailed sequence of political and military conflicts.</p>
+<h3>Historical background</h3>
+<p>After Alexander the Great, his empire divided among successor kingdoms. The Seleucid kingdom to the north of Judea and the Ptolemaic kingdom to the south form important parts of the early chapter.</p>
+<ul>
+<li>Daniel 11:2–4: Persian kings and the rise and division of Greece.</li>
+<li>Daniel 11:5–20: Conflicts involving the northern and southern kingdoms.</li>
+<li>Daniel 11:21–35: The rise and activities of a contemptible power.</li>
+<li>Daniel 11:36–45: The final section and the time of the end.</li>
+</ul>
+<h3>Major interpretive questions</h3>
+<p>Who is the king of the north in the final verses? Who is the king of the south? How do the historical kingdoms relate to the final prophetic conflict?</p>
+<h3>Comparative study</h3>
+<p>Examine the traditional Adventist historicist interpretation alongside interpretations that give greater attention to Egypt, Assyria and the geographical language of the prophecy.</p>
+<p>Do not automatically identify Egypt, Assyria, the United States or the United Nations as the final king without establishing the biblical and historical evidence.</p>
+<h3>Related passages</h3><p>Daniel 8; Daniel 12; Isaiah 19; Ezekiel 30.</p>`
+},
+d12:{
+title:"Daniel 12 – The Time of the End",
+content:`
+<h3>Read Daniel 12</h3>
+<p>Daniel 12 describes Michael standing up, a time of trouble, deliverance and resurrection.</p>
+<ul>
+<li>Daniel 12:1: Michael and the time of trouble.</li>
+<li>Daniel 12:2: Resurrection of the dead.</li>
+<li>Daniel 12:4: The book sealed until the time of the end.</li>
+<li>Daniel 12:7, 11–12: Prophetic time periods.</li>
+</ul>
+<p>Compare Matthew 24, Revelation 22:10 and 1 Thessalonians 4:16–17.</p>`
+},
+r1:{
+title:"Revelation 1 – Jesus Christ",
+content:`
+<h3>Read Revelation 1</h3>
+<p>Revelation is first and foremost the revelation of Jesus Christ.</p>
+<p>John sees the glorified Christ among seven golden lampstands.</p>
+<p>Daniel 7:9–14 and Daniel 10 provide important background for Revelation's imagery.</p>
+<p>Key themes: Christ's authority, His church, His return and the testimony of Jesus.</p>`
+},
+r12:{
+title:"Revelation 12 – The Great Controversy",
+content:`
+<h3>Read Revelation 12:1–17</h3>
+<p>The chapter portrays the conflict between the woman, the dragon and the woman's offspring.</p>
+<ul>
+<li>Woman: Symbolic imagery of God's covenant people.</li>
+<li>Dragon: Explicitly identified as Satan in Revelation 12:9.</li>
+<li>Male child: The Messiah, in the traditional Christian interpretation.</li>
+<li>War in heaven: Revelation 12:7–12.</li>
+<li>Remnant: Revelation 12:17.</li>
+</ul>
+<p>Compare Genesis 3:15, Daniel 7 and Revelation 13.</p>`
+},
+r13:{
+title:"Revelation 13 – The Two Beasts",
+content:`
+<h3>Read Revelation 13:1–18</h3>
+<h3>The sea beast</h3>
+<p>Revelation 13:1–10 describes a beast with characteristics that recall Daniel 7. Historicist Adventists traditionally identify it with the medieval papal power.</p>
+<h3>The earth beast</h3>
+<p>Revelation 13:11–18 describes a second beast with two horns like a lamb but speaking like a dragon.</p>
+<p>Traditional Adventist interpretation identifies this power with the United States in its prophetic role. This identification is based on the historicist reading of the beast's characteristics and historical setting.</p>
+<h3>The image and mark</h3>
+<p>Study worship, coercion, authority and allegiance. Compare Revelation 14:9–12 and Revelation 15:2.</p>
+<h3>Questions</h3><p>What makes the second beast different? What does worship mean in this chapter?</p>`
+},
+r14:{
+title:"Revelation 14 – The Three Angels",
+content:`
+<h3>Read Revelation 14:6–12</h3>
+<p>The three angels proclaim an everlasting gospel to every nation.</p>
+<ul>
+<li>First angel: Everlasting gospel and judgement.</li>
+<li>Second angel: Babylon is fallen.</li>
+<li>Third angel: Warning against worship of the beast and its image.</li>
+</ul>
+<p>Compare Exodus 20, Ecclesiastes 12:13–14 and Revelation 12:17.</p>
+<p>The Adventist understanding connects this message with the worldwide proclamation of the gospel and the final call to faithfulness.</p>`
+},
+r17:{
+title:"Revelation 17 – The Seven Kings",
+content:`
+<h3>Read Revelation 17:1–18</h3>
+<p>The chapter presents a woman sitting upon a scarlet beast, seven heads and ten horns.</p>
+<h3>The seven heads</h3>
+<p>Revelation 17:9 says the seven heads are seven mountains. Verse 10 also describes seven kings, with five fallen, one existing and another yet to come.</p>
+<h3>Important questions</h3>
+<ul>
+<li>How should the seven mountains be understood?</li>
+<li>Who are the seven kings?</li>
+<li>What does the eighth king represent?</li>
+<li>How do the ten horns relate to the final conflict?</li>
+</ul>
+<h3>Comparative approaches</h3>
+<p>Study the historicist approach, interpretations involving successive political powers, and approaches that focus on the Roman imperial setting.</p>
+<p>Ranko Stefanovic's commentary is an important Adventist resource for examining Revelation's literary structure and Old Testament background. His precise interpretation of each symbol should be checked against his published discussion.</p>
+<h3>Related passages</h3><p>Daniel 2; Daniel 7; Revelation 12; Revelation 13.</p>`
+},
+r18:{
+title:"Revelation 18 – The Fall of Babylon",
+content:`
+<h3>Read Revelation 18</h3>
+<p>Babylon is portrayed as a corrupt religious and political system. The chapter calls God's people to come out of her.</p>
+<p>Compare Revelation 14:8, Jeremiah 51 and Isaiah 47.</p>
+<p>Study the meaning of spiritual Babylon and the worldwide final warning.</p>`
+},
+r20:{
+title:"Revelation 20 – The Millennium",
+content:`
+<h3>Read Revelation 20</h3>
+<p>Study the binding of Satan, the thousand years, the resurrection and final judgement.</p>
+<p>Compare John 5:28–29, 1 Thessalonians 4:16–17 and 1 Corinthians 6:2–3.</p>
+<p>The traditional Adventist interpretation places the millennium after Christ's second coming.</p>`
+},
+r21:{
+title:"Revelation 21–22 – The New Earth",
+content:`
+<h3>Read Revelation 21–22</h3>
+<p>God creates a new heaven and a new earth. Death, suffering and sorrow are no more.</p>
+<p>Compare Isaiah 65:17, 2 Peter 3:13 and Genesis 3.</p>
+<p>The Bible's prophetic story ends with God's presence among His redeemed people.</p>`
+},
+ranko:{
+title:"Ranko Stefanovic – Revelation",
+content:`
+<h3>Primary study resource</h3>
+<p>Ranko Stefanovic is a Seventh-day Adventist biblical scholar known for his work on Revelation, including the commentary <i>Revelation of Jesus Christ</i>.</p>
+<h3>Areas to investigate</h3>
+<ul>
+<li>Literary structure of Revelation.</li>
+<li>Old Testament allusions and symbols.</li>
+<li>The seven churches, seals and trumpets.</li>
+<li>Revelation 17 and its seven heads and kings.</li>
+<li>The relationship between Daniel and Revelation.</li>
+</ul>
+<h3>Research method</h3>
+<p>Read his commentary alongside the biblical passage. Record his exact interpretation, the textual evidence and the historical sources he uses.</p>
+<p>Do not attribute an interpretation to him without checking the actual published text.</p>`
+},
+wieland:{
+title:"Robert Wieland – The 1888 Message",
+content:`
+<h3>Historical and theological study</h3>
+<p>Robert J. Wieland was a Seventh-day Adventist minister and writer associated with the study of the 1888 message of righteousness by faith.</p>
+<h3>Areas to investigate</h3>
+<ul>
+<li>The Minneapolis General Conference of 1888.</li>
+<li>Righteousness by faith.</li>
+<li>The relationship between law and gospel.</li>
+<li>Christ's saving work and the final generation.</li>
+<li>Wieland's understanding of the Adventist message.</li>
+</ul>
+<p>Compare his writings with Scripture, Ellen White's published writings and the historical record.</p>
+<p>Wieland's theological contribution should not be confused with Stefanovic's specialist work on Revelation.</p>`
+},
+james:{
+title:"James White – Adventist Prophetic History",
+content:`
+<p>James White was one of the pioneers of the Seventh-day Adventist Church.</p>
+<h3>Study areas</h3>
+<ul>
+<li>The Millerite movement.</li>
+<li>The Great Disappointment.</li>
+<li>The sanctuary doctrine.</li>
+<li>The Sabbath and the three angels' messages.</li>
+<li>Early Adventist prophetic interpretation.</li>
+</ul>
+<p>Consult his historical publications and compare them with Daniel and Revelation.</p>`
+},
+maxwell:{
+title:"C. Mervyn Maxwell – God Cares",
+content:`
+<p>C. Mervyn Maxwell was a Seventh-day Adventist scholar and author of the two-volume work <i>God Cares</i>.</p>
+<p>Study his explanations of Daniel and Revelation, especially the historical sequence of kingdoms, the sanctuary and the judgement.</p>
+<p>Compare his arguments with the biblical text and other Adventist commentators.</p>`
+},
+uriah:{
+title:"Uriah Smith – Historical Adventist Interpretation",
+content:`
+<p>Uriah Smith's <i>Daniel and the Revelation</i> is an important historical source for early Adventist prophetic interpretation.</p>
+<p>Examine its historicist method and historical arguments, while testing each interpretation against Scripture and later scholarship.</p>`
+},
+finley:{
+title:"Mark Finley – Prophetic Studies",
+content:`
+<p>Mark Finley is a Seventh-day Adventist evangelist and writer known for presentations on Daniel and Revelation.</p>
+<p>Study his published explanations of the second coming, the three angels' messages, the beast powers and the final conflict.</p>
+<p>Distinguish his evangelistic presentation from detailed academic commentary.</p>`
+},
+seven:{
+title:"Seven Kings – Competing Interpretations",
+content:`
+<h3>Revelation 17:9–11</h3>
+<p>The passage identifies seven heads as seven mountains and also speaks of seven kings.</p>
+<h3>Questions of interpretation</h3>
+<ul>
+<li>Are the kings successive political powers?</li>
+<li>Does the number refer to a historical sequence?</li>
+<li>What is the relationship between the five fallen, one existing and one yet to come?</li>
+<li>How should the eighth king be understood?</li>
+</ul>
+<h3>Research disciplines</h3>
+<p>Examine the Greek wording, the Roman historical setting, Old Testament symbolism and the book's wider structure.</p>
+<p>Compare Ranko Stefanovic's actual commentary with other Adventist and historical-critical approaches. Do not present a list of seven historical kingdoms as certain without demonstrating the basis for each identification.</p>`
+},
+egypt:{
+title:"Egypt and Assyria in Prophetic Interpretation",
+content:`
+<h3>Old Testament background</h3>
+<p>Egypt and Assyria are important historical powers in the Old Testament.</p>
+<p>Read Isaiah 19, Isaiah 27, Ezekiel 29–32 and Daniel 11.</p>
+<h3>Questions</h3>
+<ul>
+<li>When does Egypt represent a literal historical kingdom?</li>
+<li>When does prophetic language use Egypt symbolically?</li>
+<li>What is the significance of Assyria in Isaiah?</li>
+<li>Can these symbols be applied to later powers, and what evidence is required?</li>
+</ul>
+<p>Compare the immediate historical setting with proposed end-time applications. A symbolic connection must be demonstrated rather than assumed.</p>`
+},
+north:{
+title:"King of the North and King of the South",
+content:`
+<h3>Daniel 11</h3>
+<p>The early verses describe historical conflicts between successor kingdoms following Alexander's empire.</p>
+<p>The northern and southern designations are related to the geography of Judea and the kingdoms surrounding it.</p>
+<h3>Historical starting point</h3>
+<p>The Seleucid and Ptolemaic kingdoms are central to understanding the early historical section.</p>
+<h3>Final verses</h3>
+<p>Daniel 11:40–45 remains a major area of debate among interpreters.</p>
+<p>Compare the traditional Adventist historicist interpretation, alternative readings involving Egypt and Assyria, and interpretations that identify other modern powers.</p>
+<p>Require textual and historical evidence before accepting any proposed modern identification.</p>`
+},
+usa:{
+title:"America and Revelation 13",
+content:`
+<h3>Revelation 13:11–18</h3>
+<p>The second beast comes up from the earth and has two horns like a lamb, but speaks as a dragon.</p>
+<h3>Traditional Adventist interpretation</h3>
+<p>Historicist Adventists have traditionally identified the second beast with the United States, based on the characteristics of its rise and its later exercise of power.</p>
+<h3>Research questions</h3>
+<ul>
+<li>What does the earth represent?</li>
+<li>What is the significance of the two horns?</li>
+<li>What does speaking as a dragon mean?</li>
+<li>How do the image and mark of the beast relate to worship?</li>
+</ul>
+<p>Compare Daniel 7, Revelation 12 and Revelation 14.</p>`
+},
+horns:{
+title:"The Ten Horns and Divided Kingdoms",
+content:`
+<h3>Daniel 2:41–43</h3>
+<p>The feet and toes represent a divided kingdom in the traditional historicist interpretation.</p>
+<h3>Daniel 7:7–8, 23–24</h3>
+<p>The fourth beast has ten horns, interpreted in the historicist framework as ten kings or kingdoms arising from the fourth kingdom.</p>
+<h3>Revelation 17:12–14</h3>
+<p>Ten horns are described as ten kings who receive authority for a short period and give their power to the beast.</p>
+<h3>Study question</h3>
+<p>How do the ten horns of Daniel and Revelation relate? What historical evidence supports the traditional Adventist identification?</p>`
 }
+};
 
-function revelation() {
-document.getElementById("content").innerHTML =
-"<section><h2>THE BOOK OF REVELATION</h2><p>Revelation 12: The Woman and Dragon</p><p>Revelation 13: The Two Beasts</p><p>Revelation 17: The Seven Heads and Ten Horns</p></section>";
+let previous='home';
+
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
 }
-
-function scholars() {
-document.getElementById("content").innerHTML =
-"<section><h2>ADVENTIST SCHOLARS</h2><p>Ranko Stefanovic</p><p>Robert Wieland</p><p>Mark Finley</p><p>Compare different Adventist interpretations using biblical and historical evidence.</p></section>";
+function openStudy(id){
+let item=studies[id];
+if(!item)return;
+previous=document.querySelector('main section.active').id;
+document.getElementById('title').textContent=item.title;
+document.getElementById('content').innerHTML=item.content;
+show('reader');
+}
+function goBack(){show(previous);}
+function searchStudies(){
+let q=document.getElementById('search').value.toLowerCase().trim();
+let output=document.getElementById('results');
+output.innerHTML='';
+if(!q){output.innerHTML='<p>Enter a topic to search the study library.</p>';return;}
+let matches=Object.entries(studies).filter(([id,s])=>
+(id+' '+s.title+' '+s.content).toLowerCase().includes(q)
+);
+if(!matches.length){output.innerHTML='<p>No matching study found. Try another word.</p>';return;}
+matches.forEach(([id,s])=>{
+let b=document.createElement('button');
+b.className='lesson';
+b.textContent=s.title;
+b.onclick=()=>openStudy(id);
+output.appendChild(b);
+});
 }
 </script>
-
 </body>
 </html>
