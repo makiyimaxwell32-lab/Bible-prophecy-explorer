@@ -1,1 +1,74 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bible Prophecy Explorer</title>
+<style>
+body {
+background: #101b35;
+color: white;
+font-family: Arial;
+margin: 0;
+padding: 20px;
+}
+header {
+background: #203858;
+padding: 20px;
+text-align: center;
+}
+h1,h2 {color: gold;}
+button {
+background: #24558a;
+color: white;
+padding: 12px;
+margin: 5px;
+border: none;
+border-radius: 8px;
+}
+section {
+background: #203858;
+padding: 15px;
+margin-top: 15px;
+border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>BIBLE PROPHECY EXPLORER</h1>
+<p>Explore Daniel and Revelation</p>
+</header>
+
+<button onclick="daniel()">DANIEL</button>
+<button onclick="revelation()">REVELATION</button>
+<button onclick="scholars()">ADVENTIST SCHOLARS</button>
+
+<div id="content">
+<section>
+<h2>Welcome</h2>
+<p>Study Bible prophecy through Scripture and history.</p>
+</section>
+</div>
+
+<script>
+function daniel() {
+document.getElementById("content").innerHTML =
+"<section><h2>THE BOOK OF DANIEL</h2><p>Daniel 2: The Great Image</p><p>Daniel 7: The Four Beasts</p><p>Daniel 11: The Kings of the North and South</p></section>";
+}
+
+function revelation() {
+document.getElementById("content").innerHTML =
+"<section><h2>THE BOOK OF REVELATION</h2><p>Revelation 12: The Woman and Dragon</p><p>Revelation 13: The Two Beasts</p><p>Revelation 17: The Seven Heads and Ten Horns</p></section>";
+}
+
+function scholars() {
+document.getElementById("content").innerHTML =
+"<section><h2>ADVENTIST SCHOLARS</h2><p>Ranko Stefanovic</p><p>Robert Wieland</p><p>Mark Finley</p><p>Compare different Adventist interpretations using biblical and historical evidence.</p></section>";
+}
+</script>
+
+</body>
+</html>
